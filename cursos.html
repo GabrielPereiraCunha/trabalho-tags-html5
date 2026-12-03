@@ -1,59 +1,121 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Cursos - Canvas LMS</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus Cursos | EducaLMS — Faculdade Nova Serra</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <aside class="sidebar">
-        <h2>Canvas LMS</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html">Painel / Dashboard</a></li>
-                <li><a href="cursos.html" class="active">Meus Cursos</a></li>
-                <li><a href="disciplina.html">Página da Disciplina</a></li>
-                <li><a href="tarefas.html">Tarefas & Entregas</a></li>
-                <li><a href="notas.html">Notas & Boletim</a></li>
-                <li><a href="calendario.html">Calendário</a></li>
-                <li><a href="perfil.html">Perfil do Usuário</a></li>
-                <li><a href="suporte.html">Suporte</a></li>
-            </ul>
-        </nav>
+  <div class="lms-container">
+    <!-- Barra Lateral de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="logo">
+          <h2>EducaLMS</h2>
+          <span>Faculdade Nova Serra</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-toggle-btn"
+          title="Recolher ou expandir menu lateral"
+          aria-label="Recolher ou expandir menu lateral"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Painel</span></a></li>
+          <li><a href="cursos.html" class="active"><span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">Meus Cursos</span></a></li>
+          <li><a href="tarefas.html"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">Tarefas</span></a></li>
+          <li><a href="notas.html"><span class="nav-icon" aria-hidden="true">🎓</span><span class="nav-label">Boletim</span></a></li>
+          <li><a href="suporte.html"><span class="nav-icon" aria-hidden="true">🎧</span><span class="nav-label">Suporte</span></a></li>
+          <li><a href="perfil.html"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-label">Perfil</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Semestre 2026/2 • ADS
+      </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
-        <header class="top-header">
+      <header class="top-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="btn-mobile-menu"
+            class="mobile-menu-btn"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
             <h1>Meus Cursos</h1>
-            <p>Lista completa de disciplinas matriculadas e histórico acadêmico.</p>
-        </header>
+            <p class="header-subtitle">Filtre suas disciplinas e consulte ementas e materiais de aula</p>
+          </div>
+        </div>
 
-        <section class="grid-cards">
-            <article class="card card-course">
-                <h3>Desenvolvimento Web</h3>
-                <p><strong>Status:</strong> <span class="badge badge-success">Em Andamento</span></p>
-                <p>Professor: Carlos Eduardo</p>
-                <progress value="75" max="100" style="width: 100%; margin: 10px 0;"></progress>
-                <a href="disciplina.html">Ver Conteúdo</a>
-            </article>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="theme-toggle-btn" aria-pressed="false">
+            🌙 Modo Escuro
+          </button>
+          <div class="user-info">
+            <span>Gabriel Ferreira</span>
+            <div class="avatar" aria-hidden="true">GF</div>
+          </div>
+        </div>
+      </header>
 
-            <article class="card card-course">
-                <h3>Arquitetura de Computadores</h3>
-                <p><strong>Status:</strong> <span class="badge badge-success">Em Andamento</span></p>
-                <p>Professora: Maria Silva</p>
-                <progress value="40" max="100" style="width: 100%; margin: 10px 0;"></progress>
-                <a href="disciplina.html">Ver Conteúdo</a>
-            </article>
+      <section class="panel-box">
+        <div class="section-header">
+          <h2>Catálogo de Disciplinas Matriculadas</h2>
+          <span class="header-subtitle" id="contador-cursos"></span>
+        </div>
 
-            <article class="card card-course">
-                <h3>Lógica de Programação</h3>
-                <p><strong>Status:</strong> <span class="badge badge-success">Concluído</span></p>
-                <p>Professor: André Souza</p>
-                <progress value="100" max="100" style="width: 100%; margin: 10px 0;"></progress>
-                <a href="disciplina.html">Ver Histórico</a>
-            </article>
-        </section>
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="busca-curso"
+            class="form-control"
+            style="max-width: 340px;"
+            placeholder="Buscar por disciplina, código ou professor..."
+            aria-label="Buscar disciplina"
+          />
+          <button type="button" class="btn btn-outline active" data-filtro-curso="todos">Todos</button>
+          <button type="button" class="btn btn-outline" data-filtro-curso="andamento">Em andamento</button>
+          <button type="button" class="btn btn-outline" data-filtro-curso="concluidos">Concluídos</button>
+        </div>
+      </section>
+
+      <section class="cards-grid" id="cursos-grid" aria-label="Lista de cursos"></section>
+
+      <!-- Modal de Ementa e Materiais -->
+      <div class="modal-backdrop hidden" id="modal-curso" role="dialog" aria-modal="true" aria-labelledby="modal-curso-titulo">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="modal-curso-titulo">Detalhes da Disciplina</h3>
+            <button type="button" class="modal-close" id="btn-fechar-modal-curso" aria-label="Fechar janela">&times;</button>
+          </div>
+          <div id="modal-curso-corpo"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>EducaLMS — Faculdade Nova Serra (Portal Acadêmico Fictício)</span>
+        <span>Entrega 2 (Grau B) • HTML5, CSS3 &amp; JavaScript</span>
+      </footer>
     </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cursos.js"></script>
 </body>
 </html>

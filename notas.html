@@ -1,65 +1,147 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notas - Canvas LMS</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boletim e Simulador | EducaLMS — Faculdade Nova Serra</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <aside class="sidebar">
-        <h2>Canvas LMS</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html">Painel / Dashboard</a></li>
-                <li><a href="cursos.html">Meus Cursos</a></li>
-                <li><a href="disciplina.html">Página da Disciplina</a></li>
-                <li><a href="tarefas.html">Tarefas & Entregas</a></li>
-                <li><a href="notas.html" class="active">Notas & Boletim</a></li>
-                <li><a href="calendario.html">Calendário</a></li>
-                <li><a href="perfil.html">Perfil do Usuário</a></li>
-                <li><a href="suporte.html">Suporte</a></li>
-            </ul>
-        </nav>
+  <div class="lms-container">
+    <!-- Barra Lateral de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="logo">
+          <h2>EducaLMS</h2>
+          <span>Faculdade Nova Serra</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-toggle-btn"
+          title="Recolher ou expandir menu lateral"
+          aria-label="Recolher ou expandir menu lateral"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Painel</span></a></li>
+          <li><a href="cursos.html"><span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">Meus Cursos</span></a></li>
+          <li><a href="tarefas.html"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">Tarefas</span></a></li>
+          <li><a href="notas.html" class="active"><span class="nav-icon" aria-hidden="true">🎓</span><span class="nav-label">Boletim</span></a></li>
+          <li><a href="suporte.html"><span class="nav-icon" aria-hidden="true">🎧</span><span class="nav-label">Suporte</span></a></li>
+          <li><a href="perfil.html"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-label">Perfil</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Semestre 2026/2 • ADS
+      </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
-        <header class="top-header">
-            <h1>Boletim de Notas</h1>
-        </header>
+      <header class="top-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="btn-mobile-menu"
+            class="mobile-menu-btn"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
+            <h1>Boletim e Simulador de Notas</h1>
+            <p class="header-subtitle">Consulte suas médias e simule a nota necessária na próxima avaliação</p>
+          </div>
+        </div>
 
-        <section>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Disciplina</th>
-                        <th>Atividade / Avaliação</th>
-                        <th>Nota</th>
-                        <th>Situação</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Desenvolvimento Web</td>
-                        <td>Projeto HTML5 Semântico</td>
-                        <td>9.5 / 10.0</td>
-                        <td><span class="badge badge-success">Aprovado</span></td>
-                    </tr>
-                    <tr>
-                        <td>Arquitetura de Computadores</td>
-                        <td>Prova Teórica - Memória/DMA</td>
-                        <td>8.0 / 10.0</td>
-                        <td><span class="badge badge-success">Aprovado</span></td>
-                    </tr>
-                    <tr>
-                        <td>Sistemas Operacionais</td>
-                        <td>Trabalho de Gerenciamento de Memória</td>
-                        <td>-- / 10.0</td>
-                        <td><span class="badge badge-warning">Aguardando Nota</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="theme-toggle-btn" aria-pressed="false">
+            🌙 Modo Escuro
+          </button>
+          <div class="user-info">
+            <span>Gabriel Ferreira</span>
+            <div class="avatar" aria-hidden="true">GF</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tabela do Boletim -->
+      <section class="panel-box">
+        <div class="section-header">
+          <h2>Boletim Semestral (2026/2)</h2>
+          <span class="header-subtitle">Cálculo institucional: Média = (GA + 2 × GB) ÷ 3</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th>Grau A (GA)</th>
+                <th>Grau B (GB)</th>
+                <th>Média Final</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-notas-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Simulador de Nota + Gráfico Comparativo -->
+      <section class="charts-grid">
+        <article class="panel-box">
+          <h3>Simulador: Quanto preciso tirar no Grau B?</h3>
+          <p class="chart-subtitle">Selecione a disciplina ou informe sua nota de GA para calcular a meta no GB.</p>
+
+          <form id="form-simulador-notas" novalidate>
+            <div class="form-group">
+              <label for="sim-disciplina">Disciplina:</label>
+              <select id="sim-disciplina" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="sim-nota-ga">Nota obtida no Grau A (0 a 10):</label>
+              <input type="number" id="sim-nota-ga" class="form-control" step="0.1" min="0" max="10" />
+            </div>
+
+            <div class="form-group">
+              <label for="sim-media-alvo">Média final desejada:</label>
+              <input type="number" id="sim-media-alvo" class="form-control" step="0.1" min="0" max="10" value="7.0" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Calcular Nota Necessária</button>
+          </form>
+
+          <div id="resultado-simulacao" class="alert-box hidden"></div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Comparativo Visual de Notas (GA × GB)</h3>
+          <p class="chart-subtitle">Desempenho por disciplina no semestre atual</p>
+          <div class="chart-wrapper">
+            <canvas id="graficoBoletim"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <span>EducaLMS — Faculdade Nova Serra (Portal Acadêmico Fictício)</span>
+        <span>Entrega 2 (Grau B) • HTML5, CSS3 &amp; JavaScript</span>
+      </footer>
     </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/notas.js"></script>
 </body>
 </html>

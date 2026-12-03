@@ -1,67 +1,180 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LMS Canvas - Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Aluno | EducaLMS — Faculdade Nova Serra</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <aside class="sidebar">
-        <h2>Canvas LMS</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="active">Painel / Dashboard</a></li>
-                <li><a href="cursos.html">Meus Cursos</a></li>
-                <li><a href="disciplina.html">Página da Disciplina</a></li>
-                <li><a href="tarefas.html">Tarefas & Entregas</a></li>
-                <li><a href="notas.html">Notas & Boletim</a></li>
-                <li><a href="calendario.html">Calendário</a></li>
-                <li><a href="perfil.html">Perfil do Usuário</a></li>
-                <li><a href="suporte.html">Suporte</a></li>
-            </ul>
-        </nav>
+  <div class="lms-container">
+    <!-- Barra Lateral de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="logo">
+          <h2>EducaLMS</h2>
+          <span>Faculdade Nova Serra</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-toggle-btn"
+          title="Recolher ou expandir menu lateral"
+          aria-label="Recolher ou expandir menu lateral"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Painel</span></a></li>
+          <li><a href="cursos.html"><span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">Meus Cursos</span></a></li>
+          <li><a href="tarefas.html"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">Tarefas</span></a></li>
+          <li><a href="notas.html"><span class="nav-icon" aria-hidden="true">🎓</span><span class="nav-label">Boletim</span></a></li>
+          <li><a href="suporte.html"><span class="nav-icon" aria-hidden="true">🎧</span><span class="nav-label">Suporte</span></a></li>
+          <li><a href="perfil.html"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-label">Perfil</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Semestre 2026/2 • ADS
+      </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
-        <header class="top-header">
+      <header class="top-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="btn-mobile-menu"
+            class="mobile-menu-btn"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
             <h1>Painel do Aluno</h1>
-            <p>Bem-vindo de volta, Gabriel Pereira Cunha!</p>
-        </header>
+            <p class="header-subtitle">Bem-vindo ao portal acadêmico da Faculdade Nova Serra</p>
+          </div>
+        </div>
 
-        <section>
-            <h2>Cursos Matriculados</h2>
-            <div class="grid-cards">
-                <article class="card card-course">
-                    <h3>Desenvolvimento Web (HTML5/CSS3)</h3>
-                    <p>Prof. Carlos Eduardo</p>
-                    <p><strong>Progresso:</strong> 75%</p>
-                    <a href="disciplina.html" style="color: var(--secondary-color); font-weight: bold;">Acessar Disciplina &rarr;</a>
-                </article>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="theme-toggle-btn" aria-pressed="false">
+            🌙 Modo Escuro
+          </button>
+          <div class="user-info">
+            <span>Gabriel Ferreira</span>
+            <div class="avatar" aria-hidden="true">GF</div>
+          </div>
+        </div>
+      </header>
 
-                <article class="card card-course">
-                    <h3>Arquitetura de Computadores</h3>
-                    <p>Profª. Maria Silva</p>
-                    <p><strong>Progresso:</strong> 40%</p>
-                    <a href="disciplina.html" style="color: var(--secondary-color); font-weight: bold;">Acessar Disciplina &rarr;</a>
-                </article>
+      <!-- Indicadores Rápidos -->
+      <section class="kpi-grid" aria-label="Resumo acadêmico">
+        <article class="kpi-card">
+          <div class="kpi-title">Disciplinas Matriculadas</div>
+          <div class="kpi-value" id="kpi-cursos">5</div>
+          <div class="kpi-desc">Semestre letivo 2026/2</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-title">Média Geral Estimada</div>
+          <div class="kpi-value" id="kpi-media">7,9</div>
+          <div class="kpi-desc">Média institucional: 7,0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-title">Entregas Pendentes</div>
+          <div class="kpi-value" id="kpi-tarefas">3</div>
+          <div class="kpi-desc">Acompanhe os prazos abaixo</div>
+        </article>
+      </section>
 
-                <article class="card card-course">
-                    <h3>Sistemas Operacionais</h3>
-                    <p>Prof. Roberto Lima</p>
-                    <p><strong>Progresso:</strong> 60%</p>
-                    <a href="disciplina.html" style="color: var(--secondary-color); font-weight: bold;">Acessar Disciplina &rarr;</a>
-                </article>
+      <!-- Gráficos com Chart.js -->
+      <section class="charts-grid" aria-label="Gráficos de desempenho">
+        <article class="chart-card">
+          <h3>Conclusão por Disciplina</h3>
+          <p class="chart-subtitle">Percentual de conteúdos concluídos no ambiente virtual</p>
+          <div class="chart-wrapper">
+            <canvas id="graficoProgresso"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Evolução das Notas no Semestre</h3>
+          <p class="chart-subtitle">Comparativo entre sua média geral e a meta institucional</p>
+          <div class="chart-wrapper">
+            <canvas id="graficoEvolucaoNotas"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Cursos em Destaque -->
+      <section class="courses-section">
+        <div class="section-header">
+          <h2>Cursos em Andamento</h2>
+          <a href="cursos.html" class="btn btn-outline">Ver todos os cursos</a>
+        </div>
+        <div class="cards-grid">
+          <article class="course-card">
+            <div class="card-image bg-blue"><span>ADS-101 • Algoritmos</span></div>
+            <div class="card-content">
+              <h3>Lógica de Programação: Vetores e Matrizes</h3>
+              <p class="card-prof">Prof. Silva</p>
+              <div class="progress-container">
+                <div class="progress-label"><span>Progresso</span><strong>60%</strong></div>
+                <progress value="60" max="100">60%</progress>
+              </div>
             </div>
-        </section>
+          </article>
 
-        <section class="card">
-            <h2>Próximas Entregas & Anúncios</h2>
-            <ul>
-                <li><strong>Trabalho Prático - HTML5:</strong> Entrega até 15/10 às 23:59.</li>
-                <li><strong>Aviso de Algoritmos:</strong> A aula de quinta-feira será transmitida online.</li>
-            </ul>
-        </section>
+          <article class="course-card">
+            <div class="card-image bg-green"><span>ADS-202 • Desenvolvimento</span></div>
+            <div class="card-content">
+              <h3>C# Essencial: Condicionais e Loops</h3>
+              <p class="card-prof">Prof. Costa</p>
+              <div class="progress-container">
+                <div class="progress-label"><span>Progresso</span><strong>100%</strong></div>
+                <progress value="100" max="100">100%</progress>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="card-image bg-red"><span>ADS-205 • Desenvolvimento</span></div>
+            <div class="card-content">
+              <h3>Tratamento de Erros: Try-Catch</h3>
+              <p class="card-prof">Prof. Almeida</p>
+              <div class="progress-container">
+                <div class="progress-label"><span>Progresso</span><strong>25%</strong></div>
+                <progress value="25" max="100">25%</progress>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Próximas Entregas -->
+      <section class="panel-box">
+        <div class="section-header">
+          <h2>Próximas Entregas</h2>
+          <a href="tarefas.html" class="btn btn-outline">Gerenciar tarefas</a>
+        </div>
+        <ul class="todo-list" id="painel-todo-list"></ul>
+      </section>
+
+      <footer class="site-footer">
+        <span>EducaLMS — Faculdade Nova Serra (Portal Acadêmico Fictício)</span>
+        <span>Entrega 2 (Grau B) • HTML5, CSS3 &amp; JavaScript</span>
+      </footer>
     </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/painel.js"></script>
 </body>
 </html>

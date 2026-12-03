@@ -1,66 +1,143 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suporte - Canvas LMS</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suporte Acadêmico | EducaLMS — Faculdade Nova Serra</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <aside class="sidebar">
-        <h2>Canvas LMS</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html">Painel / Dashboard</a></li>
-                <li><a href="cursos.html">Meus Cursos</a></li>
-                <li><a href="disciplina.html">Página da Disciplina</a></li>
-                <li><a href="tarefas.html">Tarefas & Entregas</a></li>
-                <li><a href="notas.html">Notas & Boletim</a></li>
-                <li><a href="calendario.html">Calendário</a></li>
-                <li><a href="perfil.html">Perfil do Usuário</a></li>
-                <li><a href="suporte.html" class="active">Suporte</a></li>
-            </ul>
-        </nav>
+  <div class="lms-container">
+    <!-- Barra Lateral de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="logo">
+          <h2>EducaLMS</h2>
+          <span>Faculdade Nova Serra</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-toggle-btn"
+          title="Recolher ou expandir menu lateral"
+          aria-label="Recolher ou expandir menu lateral"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Painel</span></a></li>
+          <li><a href="cursos.html"><span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">Meus Cursos</span></a></li>
+          <li><a href="tarefas.html"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">Tarefas</span></a></li>
+          <li><a href="notas.html"><span class="nav-icon" aria-hidden="true">🎓</span><span class="nav-label">Boletim</span></a></li>
+          <li><a href="suporte.html" class="active"><span class="nav-icon" aria-hidden="true">🎧</span><span class="nav-label">Suporte</span></a></li>
+          <li><a href="perfil.html"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-label">Perfil</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Semestre 2026/2 • ADS
+      </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
-        <header class="top-header">
-            <h1>Atendimento e Suporte Acadêmico</h1>
-            <p>Dúvidas frequentes e abertura de chamados técnicos.</p>
-        </header>
+      <header class="top-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="btn-mobile-menu"
+            class="mobile-menu-btn"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
+            <h1>Suporte Acadêmico</h1>
+            <p class="header-subtitle">Abra chamados de atendimento e acompanhe seus números de protocolo</p>
+          </div>
+        </div>
 
-        <section class="card">
-            <h2>Perguntas Frequentes (FAQ)</h2>
-            <details style="margin-bottom: 10px; cursor: pointer;">
-                <summary><strong>Como envio um trabalho fora do prazo?</strong></summary>
-                <p style="margin-top: 8px;">Submissões atrasadas dependem da autorização prévia do professor responsável pela disciplina.</p>
-            </details>
-            <details style="margin-bottom: 10px; cursor: pointer;">
-                <summary><strong>Como solicitar revisão de nota?</strong></summary>
-                <p style="margin-top: 8px;">Você pode abrir um chamado abaixo selecionando o assunto "Revisão de Nota" para a secretaria acadêmica.</p>
-            </details>
-        </section>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="theme-toggle-btn" aria-pressed="false">
+            🌙 Modo Escuro
+          </button>
+          <div class="user-info">
+            <span>Gabriel Ferreira</span>
+            <div class="avatar" aria-hidden="true">GF</div>
+          </div>
+        </div>
+      </header>
 
-        <section class="card" style="margin-top: 20px;">
-            <h2>Abrir Chamado Técnico</h2>
-            <form action="#" method="post">
-                <div class="form-group">
-                    <label for="assunto">Assunto:</label>
-                    <select id="assunto" name="assunto">
-                        <option value="duvida">Dúvida no Ambiente Virtual</option>
-                        <option value="nota">Solicitação de Revisão de Nota</option>
-                        <option value="tecnico">Problema Técnico / Erro na Plataforma</option>
-                    </select>
-                </div>
+      <section class="panel-box" style="max-width: 720px;">
+        <div class="section-header">
+          <h2>Central de Atendimento ao Estudante</h2>
+          <span class="header-subtitle">Secretaria Digital &amp; Suporte Técnico LMS</span>
+        </div>
 
-                <div class="form-group">
-                    <label for="mensagem">Descrição do Problema:</label>
-                    <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Descreva em detalhes o que está acontecendo..."></textarea>
-                </div>
+        <form id="form-suporte" novalidate>
+          <div class="form-group">
+            <label for="sup-nome">Nome completo *</label>
+            <input type="text" id="sup-nome" class="form-control" placeholder="Digite seu nome completo" />
+            <div class="field-error" id="erro-sup-nome"></div>
+          </div>
 
-                <button type="submit">Enviar Chamado</button>
-            </form>
-        </section>
+          <div class="form-group">
+            <label for="sup-email">E-mail institucional *</label>
+            <input type="email" id="sup-email" class="form-control" placeholder="nome@novaserra.edu.br" />
+            <div class="field-error" id="erro-sup-email"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sup-categoria">Categoria da solicitação *</label>
+            <select id="sup-categoria" class="form-control">
+              <option value="">Selecione uma opção...</option>
+              <option value="Acesso ao Portal / Senha">Acesso ao Portal / Senha</option>
+              <option value="Revisão de Notas e Frequência">Revisão de Notas e Frequência</option>
+              <option value="Entrega de Atividades">Entrega de Atividades</option>
+              <option value="Secretaria Acadêmica">Secretaria Acadêmica</option>
+            </select>
+            <div class="field-error" id="erro-sup-categoria"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sup-assunto">Assunto *</label>
+            <input type="text" id="sup-assunto" class="form-control" placeholder="Resumo da sua solicitação" />
+            <div class="field-error" id="erro-sup-assunto"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sup-mensagem">Descrição detalhada *</label>
+            <textarea id="sup-mensagem" class="form-control" rows="4" placeholder="Descreva o problema ou dúvida com detalhes..."></textarea>
+            <div class="field-error" id="erro-sup-mensagem"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
+        </form>
+
+        <div id="feedback-protocolo" class="alert-box hidden" role="status"></div>
+      </section>
+
+      <section class="panel-box" style="max-width: 720px;">
+        <div class="section-header">
+          <h2>Meus Protocolos Registrados</h2>
+        </div>
+        <ul class="todo-list" id="lista-chamados"></ul>
+      </section>
+
+      <footer class="site-footer">
+        <span>EducaLMS — Faculdade Nova Serra (Portal Acadêmico Fictício)</span>
+        <span>Entrega 2 (Grau B) • HTML5, CSS3 &amp; JavaScript</span>
+      </footer>
     </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/suporte.js"></script>
 </body>
 </html>

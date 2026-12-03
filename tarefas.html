@@ -1,50 +1,150 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarefas e Entregas - Canvas LMS</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarefas e Entregas | EducaLMS — Faculdade Nova Serra</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <aside class="sidebar">
-        <h2>Canvas LMS</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html">Painel / Dashboard</a></li>
-                <li><a href="cursos.html">Meus Cursos</a></li>
-                <li><a href="disciplina.html">Página da Disciplina</a></li>
-                <li><a href="tarefas.html" class="active">Tarefas & Entregas</a></li>
-                <li><a href="notas.html">Notas & Boletim</a></li>
-                <li><a href="calendario.html">Calendário</a></li>
-                <li><a href="perfil.html">Perfil do Usuário</a></li>
-                <li><a href="suporte.html">Suporte</a></li>
-            </ul>
-        </nav>
+  <div class="lms-container">
+    <!-- Barra Lateral de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="logo">
+          <h2>EducaLMS</h2>
+          <span>Faculdade Nova Serra</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-toggle-btn"
+          title="Recolher ou expandir menu lateral"
+          aria-label="Recolher ou expandir menu lateral"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Painel</span></a></li>
+          <li><a href="cursos.html"><span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">Meus Cursos</span></a></li>
+          <li><a href="tarefas.html" class="active"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">Tarefas</span></a></li>
+          <li><a href="notas.html"><span class="nav-icon" aria-hidden="true">🎓</span><span class="nav-label">Boletim</span></a></li>
+          <li><a href="suporte.html"><span class="nav-icon" aria-hidden="true">🎧</span><span class="nav-label">Suporte</span></a></li>
+          <li><a href="perfil.html"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-label">Perfil</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Semestre 2026/2 • ADS
+      </div>
     </aside>
 
+    <!-- Conteúdo Principal -->
     <main class="main-content">
-        <header class="top-header">
-            <h1>Tarefas e Submissões</h1>
-        </header>
+      <header class="top-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="btn-mobile-menu"
+            class="mobile-menu-btn"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
+            <h1>Tarefas e Entregas</h1>
+            <p class="header-subtitle">Acompanhe prazos, filtre pendências e envie suas atividades</p>
+          </div>
+        </div>
 
-        <section class="card">
-            <h2>Envio de Trabalho: LMS Fictício HTML5/CSS3</h2>
-            <p><strong>Prazo:</strong> 15 de Outubro às 23:59</p>
-            <p><strong>Status:</strong> <span class="badge badge-warning">Pendente de Envio</span></p>
-            
-            <form action="#" method="post" style="margin-top: 20px;">
-                <div class="form-group">
-                    <label for="arquivo">Selecione o arquivo do projeto (.zip):</label>
-                    <input type="file" id="arquivo" name="arquivo" required>
-                </div>
-                <div class="form-group">
-                    <label for="comentarios">Comentários do Aluno:</label>
-                    <textarea id="comentarios" rows="4" placeholder="Observações sobre o trabalho..."></textarea>
-                </div>
-                <button type="submit">Enviar Tarefa</button>
-            </form>
-        </section>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="theme-toggle-btn" aria-pressed="false">
+            🌙 Modo Escuro
+          </button>
+          <div class="user-info">
+            <span>Gabriel Ferreira</span>
+            <div class="avatar" aria-hidden="true">GF</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Adicionar Lembrete / Tarefa -->
+      <section class="panel-box">
+        <div class="section-header">
+          <h2>Adicionar Nova Atividade ao Cronograma</h2>
+        </div>
+        <form id="form-nova-tarefa" class="filter-bar" novalidate>
+          <input
+            type="text"
+            id="nova-tarefa-titulo"
+            class="form-control"
+            style="max-width: 340px;"
+            placeholder="Ex.: Revisar exercícios de Chart.js..."
+          />
+          <select id="nova-tarefa-disciplina" class="form-control" style="max-width: 230px;">
+            <option value="Programação Web">Programação Web</option>
+            <option value="Lógica de Programação">Lógica de Programação</option>
+            <option value="C# Essencial">C# Essencial</option>
+            <option value="Tratamento de Erros">Tratamento de Erros</option>
+            <option value="Banco de Dados e SQL">Banco de Dados e SQL</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+ Adicionar Tarefa</button>
+        </form>
+        <div class="field-error" id="erro-nova-tarefa"></div>
+      </section>
+
+      <!-- Listagem e Filtros -->
+      <section class="panel-box">
+        <div class="section-header">
+          <h2>Minhas Entregas</h2>
+          <div class="filter-bar">
+            <button type="button" class="btn btn-outline active" data-filtro-tarefa="todas">Todas</button>
+            <button type="button" class="btn btn-outline" data-filtro-tarefa="pendentes">Pendentes</button>
+            <button type="button" class="btn btn-outline" data-filtro-tarefa="concluidas">Concluídas</button>
+          </div>
+        </div>
+        <ul class="todo-list" id="lista-tarefas-completa"></ul>
+      </section>
+
+      <!-- Modal de Entrega de Atividade -->
+      <div class="modal-backdrop hidden" id="modal-entrega" role="dialog" aria-modal="true" aria-labelledby="modal-entrega-titulo">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="modal-entrega-titulo">Entregar Atividade</h3>
+          </div>
+          <form id="form-entrega-atividade" novalidate>
+            <div class="form-group">
+              <label for="arquivo-entrega">Nome do arquivo ou link da entrega:</label>
+              <input
+                type="text"
+                id="arquivo-entrega"
+                class="form-control"
+                placeholder="Ex.: trabalho_matrizes.zip ou https://github.com/..."
+              />
+              <div class="field-error" id="erro-arquivo-entrega"></div>
+            </div>
+            <div class="filter-bar" style="justify-content: flex-end;">
+              <button type="button" class="btn btn-outline" id="btn-cancelar-entrega">Cancelar</button>
+              <button type="submit" class="btn btn-success">Confirmar Envio</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>EducaLMS — Faculdade Nova Serra (Portal Acadêmico Fictício)</span>
+        <span>Entrega 2 (Grau B) • HTML5, CSS3 &amp; JavaScript</span>
+      </footer>
     </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/tarefas.js"></script>
 </body>
 </html>
